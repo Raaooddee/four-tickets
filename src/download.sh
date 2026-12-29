@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 # Download DOL files that are not already converted. Four at a time, resumable.
 set -euo pipefail
-cd "$(dirname "$0")/../data/raw"
+cd "$(dirname "$0")/.." && mkdir -p data/raw data/parquet data/wages && cd data/raw
+for y in 2021-22 2022-23 2023-24 2024-25 2025-26 2026-27; do
+  [ -f "OFLC_Wages_$y.zip" ] || curl -fsSL --retry 3 -m 900 -o "OFLC_Wages_$y.zip" "https://flag.dol.gov/sites/default/files/wages/OFLC_Wages_$y.zip"
+done
 get() {
   y=$1; q=$2; f="LCA_FY${y}_Q${q}.xlsx"
   [ -f "../parquet/lca_${y}_q${q}.parquet" ] || [ -f "$f" ] && exit 0

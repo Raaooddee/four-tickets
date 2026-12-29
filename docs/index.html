@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four Tickets: did employers aim for the H-1B wage cutoffs?</title>
+<meta name="description" content="In March 2026 the H-1B lottery started giving higher wage levels more entries. Offers just above the cutoffs jumped. Most of the change was still the lottery itself.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='%23257de0'><rect x='2' y='20' width='6' height='10' rx='1'/><rect x='10' y='14' width='6' height='16' rx='1'/><rect x='18' y='8' width='6' height='22' rx='1'/><rect x='26' y='2' width='5' height='28' rx='1'/></g></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the finding</a>
+<header class="wrap top"><strong>Four Tickets</strong>
+<nav aria-label="Page"><a href="#check">Check a salary</a><a href="#proof">How we know</a><a href="#limits">Limits</a><a href="https://github.com/Raaooddee/four-tickets">Code</a></nav></header>
+
+<main id="main">
+<section class="wrap hero">
+<h1>Offers piled up just above the H-1B wage cutoffs. Most of the bigger shift was the lottery itself.</h1>
+<p class="lead">In March 2026 the H-1B lottery stopped treating every offer the same. An offer at wage level I gets one entry. Level IV gets four. We checked 84,991 job filings from that season to see if employers set pay just above the cutoffs.</p>
+<figure>
+<figcaption><b>Offers less than 1% above a cutoff doubled, from 8% to 17%</b><span>Offers that reach a level above the one the job requires, by distance from that level's cutoff</span></figcaption>
+<div class="legend"><span><i class="k bar"></i>2026, first weighted lottery</span><span><i class="k line"></i>Average, 2022 to 2025</span><span><i class="k rng"></i>Range, 2022 to 2025</span></div>
+<div id="bins" class="chart"></div>
+<details><summary>See the numbers</summary><div class="scroll"><table id="binsTable"></table></div></details>
+</figure>
+</section>
+
+<section class="wrap facts">
+<div><b>+8.3 points</b><p>More offers sat within 2% above a cutoff: 23.0%, against 14.7% before. The 95% range is 5.7 to 11.4.</p></div>
+<div><b>About 1,800 filings</b><p>That is how many extra offers were packed at the cutoffs, or 2.1% of lottery-type filings. The 95% range is 1,440 to 2,120.</p></div>
+<div><b>No extra raises</b><p>In the same job at the same employer, pay rose 4.5%. In earlier years it rose 4.1% to 5.1%.</p></div>
+</section>
+
+<section class="wrap">
+<h2>Most of the shift is the lottery picking higher levels</h2>
+<p>The share of filings at level II or higher went from 65.4% to 82.2%. If employers had changed nothing, giving more entries to higher levels would still have moved it by about 12 points.</p>
+<div id="split" class="split" role="img" aria-label="65.4 percent in 2025, plus 12.3 points from the lottery, plus 4.6 points from everything else, equals 82.2 percent in 2026, after rounding"></div>
+<p class="note">Parts are rounded. "All else" mixes real changes in offers, who applied, and the $100,000 fee. We can't fully split those. The number of people selected is not public, so the lottery part is an estimate: 11.2 to 13.5 points under other reasonable counts.</p>
+</section>
+
+<section class="band" id="check"><div class="wrap">
+<h2>See how many entries a salary gets</h2>
+<p>Pick a job and an area, then move the salary.</p>
+<div class="tool">
+<div class="inputs">
+<label>Job<input id="soc" list="socs" autocomplete="off" spellcheck="false"></label><datalist id="socs"></datalist>
+<label>Area<input id="area" list="areas" autocomplete="off" spellcheck="false"></label><datalist id="areas"></datalist>
+<fieldset><legend>Wage table</legend>
+<label><input type="radio" name="yr" value="0" checked> March 2026 lottery</label>
+<label><input type="radio" name="yr" value="1"> Now, until February 8, 2027</label></fieldset>
+</div>
+<div class="result">
+<div class="salary"><label for="pay">Yearly salary</label><input id="payText" inputmode="numeric" aria-label="Yearly salary in dollars"></div>
+<div class="scale"><div id="bands" class="bands" aria-hidden="true"></div><input id="pay" type="range"></div>
+<div id="answer" aria-live="polite"></div>
+</div></div>
+<p class="note"><b>The cutoffs are about to go up.</b> A Labor Department rule raises all four levels from February 9, 2027, before the next lottery (<a href="https://www.federalregister.gov/documents/2026/12/11/2026-25225/improving-wage-protections-for-the-temporary-and-permanent-employment-of-certain-foreign-nationals">91 FR 82032</a>). The levels shown here will not apply to it.</p>
+<p class="note">This is not legal advice, and it is not anyone's chance of winning. Entries are not odds: four entries do not mean four times the chance. The level also depends on the right job code and every work location, which an employer or lawyer has to settle.</p>
+</div></section>
+
+<section class="wrap" id="proof">
+<h2>Why this is not only the lottery at work</h2>
+<p>A lottery that favors a whole level lifts every offer in that level equally. It makes a step at the cutoff. It can't change how offers are spread <em>inside</em> the level. So we measured only that. In simulations, the lottery alone moved our number by about zero.</p>
+<figure>
+<figcaption><b>Only the real cutoffs, in 2026, for lottery-type filings, show a jump</b><span>Change in the share of offers just above the cutoff, in points, with 95% range</span></figcaption>
+<div id="checks" class="chart"></div>
+</figure>
+<figure>
+<figcaption><b>Small employers drive it</b><span>Same measure, by how many lottery-type filings an employer made that year. Looked at after the main result, so treat as a lead.</span></figcaption>
+<div id="size" class="chart"></div>
+</figure>
+<p>Two smaller changes also showed up afterward. Within the same employer, job title and state, filings moved to job codes with cutoffs about 0.9% lower. And jobs were listed at slightly higher required levels.</p>
+</section>
+
+<section class="wrap" id="limits">
+<h2>What we can't see</h2>
+<ul>
+<li><b>Real paychecks.</b> Filings show the pay an employer wrote down. Some may have raised pay to reach a cutoff. Others may have written the cutoff as the minimum for a job that pays more. This is the weakest part of the study.</li>
+<li><b>Lottery entries.</b> We see job filings made after selection, not registrations. They don't say who was in the lottery. We use new jobs filed April to June that start in September or October. As a check, 17.8% of ours were at level I. The reported official figure is 17.7%.</li>
+<li><b>The fee.</b> The $100,000 fee changed who applied in the same season. The packing holds when we keep the mix of employers and jobs fixed, but fee and lottery effects on "everything else" can't be separated.</li>
+<li><b>Intent.</b> Raising pay to reach a level can be legal and good for workers. Nothing here shows wrongdoing, and we name no employers.</li>
+</ul>
+<p>The plan was written before we opened the 2026 results. <a href="https://github.com/Raaooddee/four-tickets/blob/main/REPORT.md">Read the report</a>, <a href="https://github.com/Raaooddee/four-tickets/blob/main/PLAN.md">the plan</a>, or <a href="https://github.com/Raaooddee/four-tickets/blob/main/DECISIONS.md">every decision</a>.</p>
+</section>
+</main>
+<footer class="wrap">Data: U.S. Department of Labor disclosure files and OEWS wage tables, 2021 to 2026. Rule: 90 FR 60864. This site takes no side on immigration policy.</footer>
+<script src="app.js"></script>
+</body>
+</html>
